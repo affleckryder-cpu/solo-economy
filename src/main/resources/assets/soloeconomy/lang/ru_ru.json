@@ -3,6 +3,8 @@
   "itemGroup.soloeconomy": "Solo Economy",
   "container.soloeconomy.market": "Рынок",
   "gui.soloeconomy.search_hint": "Поиск",
+  "gui.soloeconomy.search_tip_mod": "@create — товары одного мода",
+  "gui.soloeconomy.search_tip_tag": "#ingots — товары с тегом, например слитки или брёвна",
   "gui.soloeconomy.balance": "%s изумр.",
   "gui.soloeconomy.deposit": "Внести",
   "gui.soloeconomy.withdraw": "Снять",

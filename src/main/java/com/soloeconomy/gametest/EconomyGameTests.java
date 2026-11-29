@@ -14,6 +14,7 @@ import com.soloeconomy.network.MarketListingsPayload;
 import com.soloeconomy.network.Listing;
 import com.soloeconomy.market.StockCertificates;
 import com.soloeconomy.market.MarketData;
+import com.soloeconomy.market.MarketSearch;
 import com.soloeconomy.market.MerchantLoader;
 
 import net.minecraft.core.HolderLookup;
@@ -490,20 +491,20 @@ public final class EconomyGameTests {
             EconomyConfig.INSTANCE.modRecipes.set(false);
             MarketCatalog off = MarketCatalog.build(seeds.prices(), seeds.untradeable(), MerchantLoader.current(),
                     recipes, server.registryAccess(), server.potionBrewing());
-            if (off.bundle(Items.PIGLIN_BANNER_PATTERN) != null) {
+            if (off.bundle(Items.ALLAY_SPAWN_EGG) != null) {
                 helper.fail("A modded recipe was read with modRecipes off");
             }
 
             EconomyConfig.INSTANCE.modRecipes.set(true);
             MarketCatalog on = MarketCatalog.build(seeds.prices(), seeds.untradeable(), MerchantLoader.current(),
                     recipes, server.registryAccess(), server.potionBrewing());
-            if (on.bundle(Items.PIGLIN_BANNER_PATTERN) == null) {
+            if (on.bundle(Items.ALLAY_SPAWN_EGG) == null) {
                 helper.fail("modRecipes did not price the machine's output");
             }
             // Two patterns at a 25% chance: half a pattern per craft on average, so each costs double.
             double lava = raw(on, Items.LAVA_BUCKET) - raw(on, Items.BUCKET);
             double expected = 2 * (2 * raw(on, Items.IRON_INGOT) + raw(on, Items.REDSTONE) + 0.5 * lava);
-            double actual = raw(on, Items.PIGLIN_BANNER_PATTERN);
+            double actual = raw(on, Items.ALLAY_SPAWN_EGG);
             if (Math.abs(actual - expected) > EPSILON) {
                 helper.fail(String.format("Machine output worth %.3f, its ingredients %.3f", actual, expected));
             }
@@ -809,6 +810,69 @@ public final class EconomyGameTests {
         helper.succeed();
     }
 
+    /**
+     * Loot-only finds have a price and a merchant who deals in them.
+     *
+     * <p>Guards against: music discs, sherds, armour trims and the like being untradeable because
+     * no recipe makes them, and a renamed item id (1.21's turtle scute) silently losing its price.
+     */
+    @GameTest(template = TEMPLATE)
+    public static void lootFindsAreTradeable(GameTestHelper helper) {
+        MarketCatalog catalog = buildCatalog(helper);
+        for (Item item : List.of(Items.MUSIC_DISC_CAT, Items.MUSIC_DISC_PIGSTEP, Items.ANGLER_POTTERY_SHERD,
+                Items.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE,
+                Items.CHAINMAIL_CHESTPLATE, Items.DIAMOND_HORSE_ARMOR, Items.ENCHANTED_GOLDEN_APPLE,
+                Items.WITHER_SKELETON_SKULL, Items.CREEPER_BANNER_PATTERN, Items.GOAT_HORN, Items.TURTLE_SCUTE)) {
+            if (!catalog.isTradeable(item)) {
+                helper.fail(item + " is not for sale");
+                return;
+            }
+        }
+        // A template plus 7 diamonds makes two, so a dearer template would pay to copy.
+        double cap = 7.0D * catalog.primitivePrice(Items.DIAMOND);
+        for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof net.minecraft.world.item.SmithingTemplateItem && catalog.primitivePrice(item) > cap + EPSILON) {
+                helper.fail(item + " costs more than the 7 diamonds that copy it");
+            }
+        }
+        helper.succeed();
+    }
+
+    /**
+     * The search box narrows word by word, and understands @mod and #tag.
+     *
+     * <p>Guards against: an open market of thousands of goods being searchable only by name.
+     */
+    @GameTest(template = TEMPLATE)
+    public static void searchUnderstandsModsAndTags(GameTestHelper helper) {
+        buildCatalog(helper);
+        Good iron = Good.of(Items.IRON_INGOT);
+        Good log = Good.of(Items.OAK_LOG);
+        Good swiftness = Good.potion(Items.POTION, Potions.SWIFTNESS);
+        Map<String, Boolean> cases = new java.util.LinkedHashMap<>();
+        cases.put("iron ingot", true);
+        cases.put("ingot iron", true);
+        cases.put("@minecraft", true);
+        cases.put("@Mine", true);
+        cases.put("@nosuchmod", false);
+        cases.put("#ingots", true);
+        cases.put("iron #ingots", true);
+        cases.put("gold #ingots", false);
+        cases.put("#logs", false);
+        cases.put("@", true);
+        cases.put("#", true);
+        for (Map.Entry<String, Boolean> c : cases.entrySet()) {
+            if (MarketSearch.matches(iron, c.getKey()) != c.getValue()) {
+                helper.fail("Searching \"" + c.getKey() + "\" for an iron ingot should be " + c.getValue());
+                return;
+            }
+        }
+        if (!MarketSearch.matches(log, "#logs") || !MarketSearch.matches(swiftness, "@minecraft speed")) {
+            helper.fail("#logs missed an oak log, or @minecraft speed missed a Potion of Swiftness");
+        }
+        helper.succeed();
+    }
+
     private static double raw(MarketCatalog catalog, Item item) {
         double total = 0.0D;
         for (var part : catalog.bundle(item).contents().entrySet()) {
@@ -864,7 +928,7 @@ public final class EconomyGameTests {
         }
 
         public List<TestOutput> getRollableResults() {
-            return List.of(new TestOutput(new ItemStack(Items.PIGLIN_BANNER_PATTERN, 2), 0.25F));
+            return List.of(new TestOutput(new ItemStack(Items.ALLAY_SPAWN_EGG, 2), 0.25F));
         }
 
         @Override
@@ -884,7 +948,7 @@ public final class EconomyGameTests {
 
         @Override
         public ItemStack getResultItem(HolderLookup.Provider registries) {
-            return new ItemStack(Items.PIGLIN_BANNER_PATTERN);
+            return new ItemStack(Items.ALLAY_SPAWN_EGG);
         }
 
         @Override

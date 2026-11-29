@@ -39,27 +39,28 @@ Not everything is for sale. Every tradeable item has someone with a reason to wa
 | --- | --- |
 | Farmer | crops, seeds, saplings, food |
 | Butcher | raw and cooked meat, fuel |
-| Fisherman | fish, kelp, prismarine |
+| Fisherman | fish, kelp, prismarine, turtle scutes |
 | Woodcutter | logs, planks, chests |
 | Mason | stone, sand, clay, bricks |
-| Smith | ores, ingots, iron and netherite gear |
-| Collector | diamonds, netherite, rare finds |
+| Smith | ores, ingots, gear, armour trims, horse armour |
+| Collector | diamonds, netherite, music discs, sherds, rare finds |
 | Cleric | mob drops and brewing ingredients |
 | Alchemist | potions to drink, splash and lingering |
-| Tailor | wool, leather, dyes |
+| Tailor | wool, leather, dyes, banner patterns |
 | Librarian | paper, books, maps |
 | Fletcher | bows, arrows, tipped arrows, flint |
 
 ### 🔎 The market screen
 - **Merchants down the side**, with each one's goods listed alongside their **sell and buy price on every row**
-- **Search** across every merchant, and an **Only what I carry** filter
+- **Search** across every merchant by name, by mod with `@create`, or by tag with `#ingots`; words combine, like `@create #ingots`
+- An **Only what I carry** filter
 - **Quantity buttons:** 1, 8, 64, or **All**. All sells everything you're carrying, or buys as many as you can afford
 - **Exact totals on the Sell and Buy buttons** before you click
 - **Arrow keys** move through the list
 - **Supply tooltips** tell you whether an item is oversupplied or in demand right now
 
 ### 📈 Prices that move
-- **Over 400 tradeable goods** in vanilla, every potion you can brew among them
+- **Over 500 tradeable goods** in vanilla, every potion you can brew among them
 - **Selling lowers the price, buying raises it.** A stack of diamonds moves the diamond price about 30%. Cheap goods like cobblestone have deep markets and barely move, but a double chest of it still will.
 - **Markets recover slowly**, about halfway back to normal in a week. Selling a stack now and then pays well; dumping a farm's output every day drives that price down and keeps it there.
 - **Bulk trades are priced unit by unit**, so selling 64 at once is never worse than selling them one at a time. There's no reason to click 64 times.
@@ -109,7 +110,7 @@ About 225 raw materials have set prices. Everything else is priced from the ingr
 - **Anything no merchant deals in**, such as dirt, netherrack and leaves.
 - **Emeralds and emerald blocks.** Use Deposit and Withdraw at the Bank instead.
 - **Damaged, enchanted or renamed items**, and containers with items inside
-- **Water buckets**, and creative-only blocks such as bedrock and spawners
+- **Water buckets**, and creative-only items such as spawn eggs, bedrock and spawners
 
 ---
 
@@ -117,7 +118,6 @@ About 225 raw materials have set prices. Everything else is priced from the ingr
 
 This is an early release.
 
-- **Not yet tradeable:** spawn eggs, music discs, pottery sherds and armour trims.
 - **Modded items** are traded with `openMarket` on or when a datapack lists them under a merchant. Items from modded machines and workbenches need `modRecipes` on, and some may need a price set by hand. **Create** works out of the box with both settings on: zinc, brass and fluid recipes are priced.
 - **The balance display** can be moved to any corner, or hidden, under **Mods → Solo Economy → Config** if it overlaps a minimap.
 - **Built for single-player.** On a server, all players share one market.

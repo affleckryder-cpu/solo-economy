@@ -759,6 +759,12 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> {
             g.renderComponentTooltip(font, lines, mouseX, mouseY);
             return;
         }
+        if (searchBox.isHovered() && search.isEmpty()) {
+            g.renderComponentTooltip(font, List.of(
+                    Component.translatable("gui.soloeconomy.search_tip_mod").withStyle(ChatFormatting.GRAY),
+                    Component.translatable("gui.soloeconomy.search_tip_tag").withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
+            return;
+        }
         if (inside(mouseX, mouseY, leftPos + 8, topPos + BAR_Y, 18 + font.width(wholeBalance()), 18)) {
             g.renderTooltip(font, Component.translatable("gui.soloeconomy.balance",
                     EconomyAccount.format(ClientMarketState.balance())), mouseX, mouseY);

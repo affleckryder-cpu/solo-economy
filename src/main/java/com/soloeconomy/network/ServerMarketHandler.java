@@ -6,6 +6,7 @@ import com.soloeconomy.market.EconomyAccount;
 import com.soloeconomy.market.Good;
 import com.soloeconomy.market.MarketCatalog;
 import com.soloeconomy.market.MarketData;
+import com.soloeconomy.market.MarketSearch;
 import com.soloeconomy.menu.MarketMenu;
 
 import net.minecraft.ChatFormatting;
@@ -13,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -76,7 +76,7 @@ public final class ServerMarketHandler {
 
         List<Listing> listings = new ArrayList<>();
         for (Good good : source) {
-            if (!search.isEmpty() && !matchesSearch(good, search)) {
+            if (!search.isEmpty() && !MarketSearch.matches(good, search)) {
                 continue;
             }
             if (payload.inventoryOnly() && countInInventory(player.getInventory(), good) <= 0) {
@@ -158,24 +158,6 @@ public final class ServerMarketHandler {
                 : 0L;
 
         context.reply(new QuotePayload(good, sellCount, sellTotal, buyCount, buyTotal));
-    }
-
-    private static boolean matchesSearch(Good good, String lowerSearch) {
-        ItemStack stack = good.stack(1);
-        // The stack's id, not the item's, so "healing" finds the Potion of Healing.
-        if (stack.getDescriptionId().toLowerCase(Locale.ROOT).contains(lowerSearch)
-                || stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(lowerSearch)) {
-            return true;
-        }
-        // The market lists a potion by its effect ("Speed"), so that has to find it too.
-        if (good.potion() != null) {
-            for (MobEffectInstance effect : good.potion().value().getEffects()) {
-                if (Component.translatable(effect.getDescriptionId()).getString().toLowerCase(Locale.ROOT).contains(lowerSearch)) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     // ------------------------------------------------------------------
