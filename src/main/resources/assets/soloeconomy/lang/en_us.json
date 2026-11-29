@@ -3,6 +3,8 @@
   "itemGroup.soloeconomy": "Solo Economy",
   "container.soloeconomy.market": "Market",
   "gui.soloeconomy.search_hint": "Search all merchants",
+  "gui.soloeconomy.search_tip_mod": "@create shows one mod's goods",
+  "gui.soloeconomy.search_tip_tag": "#ingots shows a tag, like ingots or logs",
   "gui.soloeconomy.balance": "%s emeralds",
   "gui.soloeconomy.deposit": "Deposit",
   "gui.soloeconomy.withdraw": "Withdraw",

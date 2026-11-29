@@ -1,3 +1,24 @@
+# Solo Economy 0.8.0 for Forge 1.20.1
+
+**Minecraft 1.20.1 · Forge 47 or newer · Java 17**
+
+## Search by mod or tag
+
+The search box now understands `@` for a mod and `#` for an item tag: `@create` lists one mod's goods, `#ingots` or `#logs` a whole kind of thing. Words narrow each other down, so `@create #ingots` lists Create's ingots and `@create brass` its brass. Hover over the empty search box for a reminder.
+
+## More to trade
+
+Loot that no recipe makes now has a price, and someone who deals in it:
+
+- **Collector:** music discs, pottery sherds, mob heads, enchanted golden apples and goat horns
+- **Smith:** armour trim templates, chainmail armour, and iron, gold and diamond horse armour
+- **Tailor:** banner patterns
+- **Fisherman:** turtle scutes and turtle shells
+
+An armour trim template never costs more than the 7 diamonds it takes to copy one, so copying templates to sell can't make money.
+
+---
+
 # Solo Economy 0.7.0 for Forge 1.20.1
 
 **Minecraft 1.20.1 · Forge 47 or newer · Java 17**
